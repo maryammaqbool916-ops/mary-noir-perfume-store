@@ -1,0 +1,6 @@
+{
+  "name": "MARY NOIR — Luxury Perfume Store",
+  "description": "Refined online luxury fragrance boutique in Pakistan featuring curated international perfume houses, PKR pricing, transparent sourcing, and seamless checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

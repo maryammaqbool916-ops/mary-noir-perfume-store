@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record for RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer profile containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "mobileNumber": { "type": "string", "maxLength": 24, "pattern": "^(\\+92|0)?3[0-9]{9}$|^$" },
+        "defaultCity": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer saved delivery address.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "streetAddress": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "deliveryNotes": { "type": "string", "maxLength": 300 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "label", "fullName", "mobileNumber", "streetAddress", "area", "city", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Luxury fragrance house in the MARY NOIR catalogue.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "originCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "foundedYear": { "type": "string", "maxLength": 16 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "originCountry", "summary", "description", "featured", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Verified fragrance listing with PKR pricing, stock, notes, and sourcing disclosure.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Men", "Women", "Unisex"] },
+        "fragranceFamily": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "concentration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sizeMl": { "type": "number" },
+        "pricePkr": { "type": "number" },
+        "salePricePkr": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "shortDescription": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "fullDescription": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "notesTop": { "type": "string", "maxLength": 240 },
+        "notesHeart": { "type": "string", "maxLength": 240 },
+        "notesBase": { "type": "string", "maxLength": 240 },
+        "images": { "type": "array" },
+        "tags": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "giftWorthy": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "authenticityNote": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "condition": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "returnEligibility": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "popularityScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "sku", "name", "slug", "brandId", "brandName", "category", "fragranceFamily",
+        "concentration", "sizeMl", "pricePkr", "salePricePkr", "stockQuantity",
+        "shortDescription", "fullDescription", "images", "featured", "bestSeller",
+        "newArrival", "giftWorthy", "archived", "authenticityNote", "condition",
+        "returnEligibility", "popularityScore", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing delivery details, itemized lines, and payment/fulfilment status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^MN-[0-9]{4}-[A-Z0-9]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 254 },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 260 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "deliveryNotes": { "type": "string", "maxLength": 300 },
+        "deliveryMethod": { "type": "string", "enum": ["Standard Courier (2-4 Business Days)", "Express White-Glove (Karachi / Lahore / Islamabad)"] },
+        "items": { "type": "array" },
+        "itemCount": { "type": "number" },
+        "subtotalPkr": { "type": "number" },
+        "deliveryFeePkr": { "type": "number" },
+        "discountCode": { "type": "string", "maxLength": 40 },
+        "discountPkr": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "Bank Transfer", "JazzCash / Easypaisa", "Debit / Credit Card"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed", "Refunded", "Partially Refunded"] },
+        "transactionReference": { "type": "string", "maxLength": 120 },
+        "paymentProofNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["New / Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned / Refunded"] },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "courierTrackingRef": { "type": "string", "maxLength": 100 },
+        "cancellationReason": { "type": "string", "maxLength": 300 },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "idempotencyKey", "customerUid", "customerName", "mobileNumber",
+        "deliveryAddress", "area", "city", "deliveryMethod", "items", "itemCount",
+        "subtotalPkr", "deliveryFeePkr", "discountPkr", "totalPkr", "paymentMethod",
+        "paymentStatus", "status", "statusHistory", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderStatusPublic": {
+      "title": "OrderStatusPublic",
+      "description": "Zero-PII order status projection keyed by orderNumber for tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^MN-[0-9]{4}-[A-Z0-9]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["New / Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled", "Returned / Refunded"] },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "Bank Transfer", "JazzCash / Easypaisa", "Debit / Credit Card"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed", "Refunded", "Partially Refunded"] },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "courierTrackingRef": { "type": "string", "maxLength": 100 },
+        "itemCount": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "orderId", "customerUid", "status", "paymentMethod", "paymentStatus", "itemCount", "totalPkr", "statusHistory", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment record linked to an order; never stores raw card numbers, CVV, or PINs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^MN-[0-9]{4}-[A-Z0-9]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "Bank Transfer", "JazzCash / Easypaisa", "Debit / Credit Card"] },
+        "amountPkr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["PKR"] },
+        "transactionReference": { "type": "string", "maxLength": 120 },
+        "verificationNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Paid", "Failed", "Refunded", "Partially Refunded"] },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "orderNumber", "customerUid", "paymentMethod", "amountPkr", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Discount code with validity window and usage limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "description": { "type": "string", "maxLength": 200 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed_pkr"] },
+        "discountValue": { "type": "number" },
+        "minOrderPkr": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "validFrom": { "type": "string", "maxLength": 40 },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "discountType", "discountValue", "minOrderPkr", "maxUses", "usedCount", "validFrom", "validUntil", "active", "createdAt", "updatedAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Editable storefront banners, FAQs, policies, and payment/shipping configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "heroTitle": { "type": "string", "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroCtaLabel": { "type": "string", "maxLength": 60 },
+        "freeDeliveryThresholdPkr": { "type": "number" },
+        "standardDeliveryFeePkr": { "type": "number" },
+        "expressDeliveryFeePkr": { "type": "number" },
+        "codSupportedCities": { "type": "array" },
+        "bankAccountTitle": { "type": "string", "maxLength": 120 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "bankIban": { "type": "string", "maxLength": 64 },
+        "walletAccountLabel": { "type": "string", "maxLength": 120 },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "supportWhatsapp": { "type": "string", "maxLength": 40 },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "aboutStory": { "type": "string", "maxLength": 4000 },
+        "shippingPolicy": { "type": "string", "maxLength": 4000 },
+        "returnsPolicy": { "type": "string", "maxLength": 4000 },
+        "privacyPolicy": { "type": "string", "maxLength": 4000 },
+        "termsPolicy": { "type": "string", "maxLength": 4000 },
+        "faqs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit trail of important administrative actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Customer inquiry submitted via Contact page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "mobileNumber": { "type": "string", "maxLength": 24 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerUid", "fullName", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized store administrators."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Customer profile with private contact details."
+    },
+    "/users/{uid}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Luxury perfume houses."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Curated luxury perfume catalogue."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing delivery PII and itemized totals."
+    },
+    "/orderStatuses/{orderNumber}": {
+      "schema": { "$ref": "#/entities/OrderStatusPublic" },
+      "description": "Non-PII order status lookup keyed by orderNumber."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment records linked to orders."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Discount codes keyed by uppercase code."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Storefront banners, FAQs, policies, and delivery/bank config."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable admin action audit log."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Customer support inquiries."
+    }
+  }
+}
